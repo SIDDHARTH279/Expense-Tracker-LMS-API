@@ -205,3 +205,112 @@ python manage.py test courses.tests.CourseAPITest
 ```
 
 ## Project Structure
+
+lms-api-django-drf/
+
+├── manage.py
+
+├── db.sqlite3
+
+├── lms_project/              # Main Django project
+
+│   ├── settings.py
+
+│   ├── urls.py
+
+│   ├── wsgi.py
+
+│   └── init.py
+
+├── courses/                  # Django app
+
+│   ├── models.py            # Profile, Course, Lesson, Enrollment, Review, Payment
+
+│   ├── serializers.py       # All serializers
+
+│   ├── views.py             # ViewSets with custom actions
+
+│   ├── urls.py              # API routing
+
+│   ├── tests.py             # Unit and integration tests
+
+│   ├── admin.py
+
+│   └── migrations/
+
+└── README.md
+
+## Database Models
+
+### Profile
+- OneToOne to User
+- role (student, instructor, admin)
+- bio, avatar_url, phone_number
+
+### Course
+- title, description, price
+- instructor (ForeignKey to User)
+- category, level
+- is_published boolean
+
+### Lesson
+- title, description, video_url
+- course (ForeignKey)
+- order (sequence in course)
+
+### Enrollment
+- student (ForeignKey to User)
+- course (ForeignKey)
+- progress (0-100)
+- completed boolean
+- unique_together constraint
+
+### Review
+- student, course (ForeignKey)
+- rating (1-5)
+- comment
+- unique_together constraint
+
+### Payment
+- enrollment (ForeignKey)
+- amount, payment_method, status
+- transaction_id (unique)
+
+## Advanced Features to Add
+
+- JWT authentication
+- Email notifications on enrollment
+- Celery async tasks for emails
+- Redis caching for popular courses
+- Stripe/Razorpay payment integration
+- Course completion certificates
+- Discussion forums per course
+- Admin dashboard and analytics
+- API documentation with Swagger
+
+## Deployment
+
+Ready to deploy on:
+- Heroku
+- Railway
+- AWS
+- DigitalOcean
+- PythonAnywhere
+
+## Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Make changes and add tests
+4. Push to GitHub
+5. Create a pull request
+
+## License
+
+MIT License - feel free to use for learning and projects
+
+---
+
+**Happy Learning! 🚀**
+
+For questions or issues, open a GitHub issue or contact the maintainer.
